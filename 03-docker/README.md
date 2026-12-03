@@ -21,6 +21,7 @@ The `tr` command changes letters to lowercase because Docker image names need lo
 ## Read the Dockerfile
 
 - `FROM`: start with Python installed.
+- `LABEL`: link the image to this GitHub repository.
 - `WORKDIR`: choose the folder inside the image.
 - `COPY`: copy a file into the image.
 - `RUN`: install the app's dependencies during the build.
@@ -44,5 +45,20 @@ Look for the image under your GitHub account's **Packages**.
 Its tag is `lesson-3`; another successful run replaces that tag.
 
 Teaching sentence: "Build creates the package. Push stores it in the registry."
+
+## If docker push says denied
+
+The workflow already requests `packages: write`. A successful login does not prove
+that the workflow can publish a particular package.
+
+If the package already exists, open your GitHub profile -> Packages -> cicd-exmple
+-> Package settings -> Manage Actions access. Add `kuyu12/CICD-exmple` with Write access,
+or check that it already has Write access. Then rerun the failed job.
+
+The Dockerfile's source label links a newly published image to this repository.
+An existing package may still require the access change above.
+Making a package public controls who can read it; it does not grant write access.
+
+Reference: [GitHub Container Registry permissions](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
 
 Next: [04 - Deploy](../04-deploy/README.md).
