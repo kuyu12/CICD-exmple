@@ -2,7 +2,8 @@
 
 **Goal:** take the image from GitHub and start it on a Linux server.
 
-Open [04-deploy.yml](../.github/workflows/04-deploy.yml).
+This is the previous deployment reference. Its workflow has been removed.
+The active lesson 4 is [Environment secrets](../04-environment-secrets/README.md).
 
 This starts with the same test, build and push steps as lesson 3.
 The last step connects to a server with SSH.

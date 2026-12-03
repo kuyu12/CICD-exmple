@@ -54,19 +54,22 @@ Explain the difference:
 
 After GitHub is connected, run lesson 3 on main and show its package and tag.
 
-## 4. The image runs on another computer
+## 4. A job receives an Environment secret
 
-Prepare the server using `04-deploy/README.md`.
-Run lesson 4 manually, on main.
+Open `.github/workflows/04-environment-secrets.yml`.
+Create the `production` Environment and add the fake `DEMO_API_KEY`,
+following `04-environment-secrets/README.md`.
 
-Point to each command: pull, remove, run, check.
-Open the server URL. Show that the app runs on the server after Actions finishes.
+Point to `environment: production`, then `secrets.DEMO_API_KEY`, then `env`.
+Run the workflow manually and show the success message.
+Remove the fake secret and show that another run fails. Add it back.
 
-If the last step is skipped, explain that the server is not connected yet.
-If it fails, read that step's log; a successful build alone does not prove deployment.
+Explain: selecting the Environment gives the job access to its secrets.
+The value stays out of the workflow file and is not printed in the log.
 
 ## Finish with the whole story
 
 ```text
-Code -> Tests -> Docker image -> Registry -> Server
+Code -> Tests -> Docker image -> Registry
+GitHub Environment -> Secret -> Job
 ```

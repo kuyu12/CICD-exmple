@@ -6,7 +6,7 @@ Checked on December 3, 2026.
 |---|---|
 | Lesson 2 tests | 3 passed |
 | Lesson 3 tests | 3 passed |
-| Lesson 4 tests | 3 passed |
+| Previous deployment app tests | 3 passed |
 | Intentionally wrong expected value | Failed as expected: 1 failed, 2 passed |
 | All four workflow files | Passed actionlint |
 | Lesson 3 Docker build | Passed |
@@ -21,5 +21,18 @@ The local repository's origin is:
 `https://github.com/kuyu12/CICD-exmple.git`.
 
 GitHub reports read-only access for the connected account, `Feather-Yair-Alon`.
-No push, GitHub Actions run, GHCR publication or remote deployment has been completed.
-Use CHECKLIST.md for those live checks after write access is available.
+At initial preparation, no push or GitHub run had been completed.
+Since then, lessons 1 and 2 passed on GitHub; lesson 3 passed tests and build,
+but publication was denied by GHCR in run 47113606790.
+Remote deployment has not been verified.
+
+## New lesson 4: Environment secrets
+
+- The new workflow passed actionlint.
+- With a local placeholder value, its shell step passed without printing the value.
+- With an empty value, the step failed as expected.
+- The new lesson's documentation links passed validation.
+
+These local checks do not access GitHub Environment secrets.
+The new workflow still needs to be pushed and run with the production Environment.
+Use CHECKLIST.md for the live checks.

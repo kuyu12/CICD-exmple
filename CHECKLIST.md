@@ -8,11 +8,13 @@ Use this after the repository is connected.
 - [ ] A PR with an intentionally wrong expected value fails the test check.
 - [ ] A new commit fixing that value turns the PR check green.
 - [ ] Lesson 3 passes tests and publishes the lesson-3 image to GHCR.
-- [ ] Prepare a Linux server and its GHCR access.
-- [ ] Add the four server secrets and DEPLOY_ENABLED=true.
+- [ ] Create the production Environment.
+- [ ] Add the fake DEMO_API_KEY under its Environment secrets.
+- [ ] Push 04-environment-secrets.yml.
 - [ ] Run lesson 4 manually on main.
-- [ ] Confirm its server step passed rather than being skipped.
-- [ ] Open the server URL and check /health.
+- [ ] Confirm the success message appears without revealing the secret.
+- [ ] Remove the fake secret and confirm the next run fails.
+- [ ] Add it back and confirm the workflow passes.
 
-GitHub Actions, package publication and remote deployment are checked live here.
+GitHub Actions, package publication and Environment secrets are checked live here.
 Local checks are recorded separately in VALIDATION.md.
