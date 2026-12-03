@@ -1,3 +1,0 @@
--r requirements.txt
-httpx2<3
-pytest<10
