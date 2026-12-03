@@ -3,7 +3,6 @@ name: 03 - Build and save Docker image
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,7 +10,6 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       IMAGE: ghcr.io/${{ github.repository }}:lesson-3

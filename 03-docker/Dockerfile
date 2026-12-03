@@ -1,5 +1,4 @@
 FROM python:3.13-slim
-LABEL org.opencontainers.image.source="https://github.com/kuyu12/CICD-exmple"
 WORKDIR /app
 
 COPY requirements.txt .
