@@ -8,6 +8,8 @@ def home():
     return {"message": "Hello, CI/CD!"}
 
 
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}

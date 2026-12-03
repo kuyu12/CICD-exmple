@@ -2,9 +2,6 @@ name: 02 - Run tests
 
 on: [push, pull_request, workflow_dispatch]
 
-permissions:
-  contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,3 +20,4 @@ jobs:
       - name: Run tests
         working-directory: 02-tests
         run: python -m pytest -q
+
